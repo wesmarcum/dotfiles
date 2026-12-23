@@ -121,7 +121,6 @@ keybinds clear-defaults=true {
             SwitchToMode "locked"
         }
         bind "d" { Detach; }
-        bind "f" { ToggleHostFullscreen; }
         bind "n" { GoToNextAttention; }
         bind "o" { SwitchToMode "normal"; }
         bind "p" {
@@ -138,8 +137,9 @@ keybinds clear-defaults=true {
             }
             SwitchToMode "locked"
         }
-        bind "[" { FocusGuestSession; }
-        bind "]" { FocusHostSession; }
+        bind "\\" { ToggleHostFullscreen; }
+        bind ";" { FocusGuestSession; }
+        bind "'" { FocusHostSession; }
     }
     shared_among "normal" "locked" {
         bind "Alt Shift left" { MoveFocusOrTab "left"; }
@@ -162,6 +162,9 @@ keybinds clear-defaults=true {
         bind "Alt Shift r" { SwitchToMode "renametab"; TabNameInput 0; }
         bind "Alt Shift t" { NewTab; }
         bind "Alt Shift x" { CloseFocus; }
+        bind "Alt Shift \\" { ToggleHostFullscreen; }
+        bind "Alt Shift ;" { FocusGuestSession; }
+        bind "Alt Shift '" { FocusHostSession; }
     }
     shared_except "locked" "renametab" "renamepane" {
         bind "Ctrl g" { SwitchToMode "locked"; }
@@ -271,7 +274,7 @@ load_plugins {
 //   - descend (always control the nested session on focus)
 //   - never (never prompt or descend; do it manually)
 //
-// nested_session_handling "ask"
+nested_session_handling "fullscreen"
 
 // Use a simplified UI without special fonts (arrow glyphs)
 // Options:
